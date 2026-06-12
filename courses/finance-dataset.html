@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融交易数据集 | 学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href=" " class="back-btn">← 返回首页</a >
+
+        <h2>金融交易数据集</h2>
+        <p style="color:#94a3b8;margin:10px 0;">收支记录、交易金额、汇总统计分析</p >
+
+        <div class="quiz-box">
+            <h3>选择题：收支结余计算公式为？</h3>
+            <div class="quiz-options">
+                <label><input type="radio" name="q1" value="A"> A. 收入 + 支出</label>
+                <label><input type="radio" name="q1" value="B"> B. 收入 - 支出</label>
+                <label><input type="radio" name="q1" value="C"> C. 支出 - 收入</label>
+                <label><input type="radio" name="q1" value="D"> D. 收入 * 支出</label>
+            </div>
+            <button class="quiz-submit" onclick="checkAnswer()">提交答案</button>
+            <div class="quiz-result" id="quizResult"></div>
+        </div>
+
+        <div class="code-box">
+            <h3>代码题：计算收支与结余</h3>
+            <textarea id="codeEditor">import pandas as pd
+df = pd.DataFrame({
+    "日期":["周一","周一","周二","周二"],
+    "类型":["收入","支出","收入","支出"],
+    "金额":[5000,1200,4800,1500]
+})
+print("交易明细：")
+print(df)
+income = df[df["类型"]=="收入"]["金额"].sum()
+outcome = df[df["类型"]=="支出"]["金额"].sum()
+print(f"\n总收入：{income}，总支出：{outcome}，结余：{income-outcome}")</textarea>
+            <button class="run-btn" onclick="runCode('codeEditor','outputArea')">运行代码</button>
+            <div id="outputArea" class="output">运行结果将展示在这里</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+    <script src="../js/run.js"></script>
+    <script>
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="q1"]:checked');
+            const result = document.getElementById('quizResult');
+            if (!selected) {
+                result.innerText = "请选择一个选项";
+                result.style.color = "#f87171";
+                return;
+            }
+            if (selected.value === "B") {
+                result.innerText = "回答正确！✅";
+                result.style.color = "#4ade80";
+            } else {
+                result.innerText = "回答错误，正确答案是 B. 收入 - 支出";
+                result.style.color = "#f87171";
+            }
+        }
+    </script>
+</body>
+</html>
